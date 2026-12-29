@@ -1,0 +1,43 @@
+name: CI
+
+# The code is tested in DumiFlex/pixel-mascots before a release puts it here. This looks at what only this repository can get
+# wrong: files that don't belong to an extension, and one that doesn't load.
+
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Only the extension and what this page needs
+        run: |
+          if git ls-files | grep -vE '^(\.github/.+|README\.md|LICENSE|NOTICE\.md|FONT-LICENSE\.txt|__init__\.py|pyproject\.toml|locales/.+\.json|web/pixel-mascots\.js|web/lib/mascots\.mjs)$'; then
+            echo "::error::These files don't belong here"
+            exit 1
+          fi
+      - name: Every picture of the README is there
+        run: |
+          for f in $(grep -oE 'src="[^"]+"' README.md | cut -d'"' -f2 | grep -v '^http'); do test -s "$f" || { echo "::error::$f is missing"; exit 1; }; done
+      - name: The extension can be loaded
+        run: |
+          if [ ! -f __init__.py ]; then echo "The first release isn't here yet."; exit 0; fi
+          python3 -c "
+          import importlib.util, json, pathlib, tomllib
+          s = importlib.util.spec_from_file_location('mascots', '__init__.py')
+          m = importlib.util.module_from_spec(s)
+          s.loader.exec_module(m)
+          assert pathlib.Path(m.WEB_DIRECTORY, 'pixel-mascots.js').is_file()
+          assert tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['name'] == 'pixel-mascots'
+          for f in pathlib.Path('locales').rglob('*.json'): json.loads(f.read_text())
+          "
+          node --input-type=module --check < web/pixel-mascots.js
+          node --input-type=module --check < web/lib/mascots.mjs
