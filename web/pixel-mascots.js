@@ -17,7 +17,7 @@ var require_entry = __commonJS({
     var ready = false;
     var mascots = null;
     var host = {
-      version: "0.1.0",
+      version: "0.1.1",
       app,
       api,
       get,
