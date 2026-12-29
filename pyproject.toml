@@ -1,0 +1,24 @@
+[project]
+name = "pixel-mascots"
+description = "Pixel mascots that live on your canvas. They stand on your nodes, watch your runs, eat, grow and play. No nodes, nothing to wire up."
+version = "0.1.0"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Homepage = "https://mascots.dumiflex.dev/"
+# only the finished extension: the Manager fetches this one for "nightly"
+Repository = "https://github.com/DumiFlex/ComfyUI-Pixel-Mascots"
+Documentation = "https://github.com/DumiFlex/pixel-mascots/blob/main/docs/guides/comfyui.md"
+"Bug Tracker" = "https://github.com/DumiFlex/pixel-mascots/issues"
+
+[tool.comfy]
+PublisherId = "dumiflex"
+DisplayName = "Pixel Mascots"
+# shown in ComfyUI's Manager and in the Registry, read from main: they change when main does. Icon 400x400, banner 21:9
+Icon = "https://raw.githubusercontent.com/DumiFlex/pixel-mascots/main/comfyui/art/icon.png"
+Banner = "https://raw.githubusercontent.com/DumiFlex/pixel-mascots/main/comfyui/art/banner.png"
+web = "web"
+# built by build.mjs and not kept in git. What stays out of the package is in .comfyignore
+includes = ["web"]

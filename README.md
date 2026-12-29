@@ -4,9 +4,6 @@
 
 Eight small mascots that live on the canvas of [ComfyUI](https://github.com/Comfy-Org/ComfyUI): on your nodes and round the edges. They watch your workflows run, and in between they wander about, bring you things, eat, grow, play together and have secrets to find. There are no nodes to add and nothing to wire up.
 
-<!-- soon -->
-> **The first version is on its way.** Until it is out there is nothing to install here.
-<!-- /soon -->
 
 <p><img src="https://raw.githubusercontent.com/DumiFlex/pixel-mascots/daed2f70c7226589550817f9990a132d1181c693/docs/guides/images/comfyui.gif" width="800" alt="ComfyUI while a workflow runs: Rollo walks to the node that is at work and changes colour there, and Bruno makes room for the progress window. When the picture is there, everybody celebrates on the nodes"></p>
 
